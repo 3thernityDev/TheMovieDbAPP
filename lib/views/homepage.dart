@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:themoviedbapp/widgets/genre_selector.dart';
 import 'package:themoviedbapp/widgets/header.dart';
+import 'package:themoviedbapp/widgets/movie_slider.dart';
 
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
@@ -12,15 +13,15 @@ class HomePage extends StatelessWidget {
       body: Column(
         children: [
           const Header(),
-          GenreSlider(),
-          Expanded(
+          SizedBox(height: 60, child: GenreSlider()),
+          SizedBox(
             child: SafeArea(
-              top: false,
-              child: const Center(
-                child: Text(
-                  "Liste de films bientôt ici...",
-                  style: TextStyle(color: Colors.white, fontSize: 24),
-                ),
+              child: MovieCarousel(
+                movies: [
+                  "assets/images/noMovieFound.webp",
+                  "assets/images/noMovieFound.webp",
+                  "assets/images/noMovieFound.webp",
+                ],
               ),
             ),
           ),

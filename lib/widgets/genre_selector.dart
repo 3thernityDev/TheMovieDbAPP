@@ -18,7 +18,7 @@ class GenreSlider extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      height: 50,
+      height: 5,
       child: ListView.builder(
         scrollDirection: Axis.horizontal,
         itemCount: genres.length,
