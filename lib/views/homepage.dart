@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:themoviedbapp/widgets/genre_selector.dart';
 import 'package:themoviedbapp/widgets/header.dart';
+import 'package:themoviedbapp/widgets/movie_list.dart';
 import 'package:themoviedbapp/widgets/movie_slider.dart';
 
 class HomePage extends StatelessWidget {
@@ -25,6 +26,7 @@ class HomePage extends StatelessWidget {
               ),
             ),
           ),
+          Expanded(child: MovieList()),
         ],
       ),
     );
