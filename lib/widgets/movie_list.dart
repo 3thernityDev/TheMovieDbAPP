@@ -21,10 +21,10 @@ class MovieList extends StatelessWidget {
               borderRadius: BorderRadius.circular(8),
               child: Stack(
                 children: [
-                  Image.asset(
+                  Image.network(
                     movie.image,
-                    width: 80,
-                    height: 80,
+                    width: 200,
+                    height: 300,
                     fit: BoxFit.cover,
                   ),
                   Positioned(
@@ -57,6 +57,8 @@ class MovieList extends StatelessWidget {
                   const SizedBox(height: 4),
                   Text(
                     movie.description,
+                    overflow: TextOverflow.ellipsis,
+                    maxLines: 12,
                     style: const TextStyle(fontSize: 14, color: Colors.white70),
                   ),
                 ],

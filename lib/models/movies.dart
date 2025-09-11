@@ -3,30 +3,35 @@ class Movie {
   final String title;
   final String description;
 
-  Movie(this.image, this.title, this.description);
+  Movie({required this.image, required this.title, required this.description});
 
+// Liste API
+  factory Movie.fromJson(Map<String, dynamic> json) {
+    return Movie(
+      image: "https://image.tmdb.org/t/p/w500${json['poster_path']}",
+      title: json['title'] ?? 'Titre inconnu',
+      description: json['overview'] ?? 'Aucune description disponible',
+    );
+  }
+
+  // Liste de test
   static List<Movie> movieList() {
     return [
       Movie(
-        "assets/images/noMovieFound.webp",
-        "Inception",
-        "Un film de science-fiction réalisé par Christopher Nolan.",
+        image: "assets/images/noMovieFound.webp",
+        title: "Inception",
+        description:
+            "Un film de science-fiction réalisé par Christopher Nolan.",
       ),
       Movie(
-        "assets/images/noMovieFound.webp",
-        "Interstellar",
-        "Un voyage à travers l'espace et le temps",
-      ),
-
-      Movie(
-        "assets/images/noMovieFound.webp",
-        "The Dark Knight",
-        "Batman affronte le Joker à Gotham",
+        image: "assets/images/noMovieFound.webp",
+        title: "Interstellar",
+        description: "Un voyage à travers l'espace et le temps",
       ),
       Movie(
-        "assets/images/noMovieFound.webp",
-        "The Dark Knight",
-        "Batman affronte le Joker à Gotham",
+        image: "assets/images/noMovieFound.webp",
+        title: "The Dark Knight",
+        description: "Batman affronte le Joker à Gotham",
       ),
     ];
   }
