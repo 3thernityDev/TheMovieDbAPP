@@ -1,26 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:themoviedbapp/models/movies.dart';
 
 class MovieList extends StatelessWidget {
-  const MovieList({super.key});
+  const MovieList({super.key, required this.movies});
 
-  final List<Map<String, String>> movies = const [
-    {
-      "title": "Inception",
-      "description":
-          "Un film de science-fiction réalisé par Christopher Nolan.",
-      "image": "assets/images/noMovieFound.webp",
-    },
-    {
-      "title": "Interstellar",
-      "description": "Un voyage à travers l’espace et le temps.",
-      "image": "assets/images/noMovieFound.webp",
-    },
-    {
-      "title": "The Dark Knight",
-      "description": "Batman affronte le Joker à Gotham.",
-      "image": "assets/images/noMovieFound.webp",
-    },
-  ];
+  final List<Movie> movies;
 
   @override
   Widget build(BuildContext context) {
@@ -38,7 +22,7 @@ class MovieList extends StatelessWidget {
               child: Stack(
                 children: [
                   Image.asset(
-                    movie["image"]!,
+                    movie.image,
                     width: 80,
                     height: 80,
                     fit: BoxFit.cover,
@@ -63,7 +47,7 @@ class MovieList extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    movie["title"]!,
+                    movie.title,
                     style: const TextStyle(
                       fontSize: 16,
                       fontWeight: FontWeight.bold,
@@ -72,7 +56,7 @@ class MovieList extends StatelessWidget {
                   ),
                   const SizedBox(height: 4),
                   Text(
-                    movie["description"]!,
+                    movie.description,
                     style: const TextStyle(fontSize: 14, color: Colors.white70),
                   ),
                 ],

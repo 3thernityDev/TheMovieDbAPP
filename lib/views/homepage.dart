@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:themoviedbapp/models/movies.dart';
 import 'package:themoviedbapp/widgets/genre_selector.dart';
 import 'package:themoviedbapp/widgets/header.dart';
 import 'package:themoviedbapp/widgets/movie_list.dart';
@@ -16,17 +17,9 @@ class HomePage extends StatelessWidget {
           const Header(),
           SizedBox(height: 60, child: GenreSlider()),
           SizedBox(
-            child: SafeArea(
-              child: MovieCarousel(
-                movies: [
-                  "assets/images/noMovieFound.webp",
-                  "assets/images/noMovieFound.webp",
-                  "assets/images/noMovieFound.webp",
-                ],
-              ),
-            ),
+            child: SafeArea(child: MovieCarousel(movies: Movie.movieList())),
           ),
-          Expanded(child: MovieList()),
+          Expanded(child: MovieList(movies: Movie.movieList())),
         ],
       ),
     );

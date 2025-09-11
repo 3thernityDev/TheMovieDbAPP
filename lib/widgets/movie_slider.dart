@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:themoviedbapp/models/movies.dart';
 
 class MovieCarousel extends StatelessWidget {
-  final List<String> movies;
+  final List<Movie> movies;
   const MovieCarousel({super.key, required this.movies});
 
   @override
@@ -14,7 +15,7 @@ class MovieCarousel extends StatelessWidget {
         itemBuilder: (context, index) {
           return Padding(
             padding: const EdgeInsets.symmetric(horizontal: 8),
-            child: MovieCard(imagePath: movies[index]),
+            child: MovieCard(movie: movies[index]),
           );
         },
       ),
@@ -23,8 +24,8 @@ class MovieCarousel extends StatelessWidget {
 }
 
 class MovieCard extends StatelessWidget {
-  final String imagePath;
-  const MovieCard({super.key, required this.imagePath});
+  final Movie movie;
+  const MovieCard({super.key, required this.movie});
 
   @override
   Widget build(BuildContext context) {
@@ -33,13 +34,12 @@ class MovieCard extends StatelessWidget {
         ClipRRect(
           borderRadius: BorderRadius.circular(16),
           child: Image.asset(
-            imagePath,
+            movie.image,
             width: double.infinity,
             height: 200,
             fit: BoxFit.cover,
           ),
         ),
-
         Container(
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(16),
@@ -50,7 +50,6 @@ class MovieCard extends StatelessWidget {
             ),
           ),
         ),
-
         Positioned(
           right: 16,
           bottom: 16,
